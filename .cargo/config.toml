@@ -1,0 +1,13 @@
+[unstable]
+# This tells cargo to recompile the core libraries from source
+build-std = ["core", "compiler_builtins", "alloc"]
+build-std-features = ["compiler-builtins-mem"]
+
+[build]
+target = "x86_64-blog_os.json"
+
+[target.'cfg(target_os = "none")']
+runner = "bootimage runner"
+
+[target.x86_64-blog_os]
+runner = "bootimage runner"
