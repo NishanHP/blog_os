@@ -4,11 +4,11 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-bootloader = "0.9.33"
+bootloader = "0.9.0"
 volatile = "0.2.6"
 spin = "0.9.8"
-uart_16550 = "0.2.0"
 x86_64 = "0.14.2"
+uart_16550 = "0.2.0"
 
 [profile.dev]
 panic = "abort"
@@ -16,20 +16,19 @@ panic = "abort"
 [profile.release]
 panic = "abort"
 
-[profile.test]
-panic = "unwind"
-
 [[bin]]
 name = "blog_os"
 test = true
 bench = false
-harness = true
 
 [dependencies.lazy_static]
 version = "1.0"
 features = ["spin_no_std"]
 
+#Following package is used to shut down the QEMU emulator after running tests
 [package.metadata.bootimage]
+test-timeout = 300
+
 test-args = [
     "-device",
     "isa-debug-exit,iobase=0xf4,iosize=0x04",
@@ -39,3 +38,7 @@ test-args = [
     "none",
 ]
 test-success-exit-code = 33
+
+[[test]]
+name = "should_panic"
+harness = false
