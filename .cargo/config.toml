@@ -1,6 +1,6 @@
 [unstable]
 # This tells cargo to recompile the core libraries from source
-build-std = ["core", "compiler_builtins"]
+build-std = ["core", "compiler_builtins", "alloc"]
 build-std-features = ["compiler-builtins-mem"]
 panic-abort-tests = true
 

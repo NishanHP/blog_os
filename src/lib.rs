@@ -7,6 +7,7 @@
 
 use core::panic::PanicInfo;
 
+pub mod allocator;
 pub mod gtd;
 pub mod interrupts;
 pub mod memory;
