@@ -12,7 +12,7 @@ use core::panic::PanicInfo;
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
-    loop {}
+    blog_os::hlt_loop();
 }
 
 #[cfg(test)]
@@ -43,15 +43,23 @@ pub extern "C" fn _start() -> ! {
 
     blog_os::init();
 
-    unsafe {
-        *(0xdeadbeef as *mut u8) = 76;
-    }
+    // unsafe {
+    //     *(0xdeadbeef as *mut u8) = 76;
+    // }
 
-    x86_64::instructions::interrupts::int3();
+    // x86_64::instructions::interrupts::int3();
+
+    use x86_64::registers::control::Cr3;
+
+    let (level_4_page_table, _) = Cr3::read();
+    println!(
+        "Level 4 page table at: {:?}",
+        level_4_page_table.start_address()
+    );
 
     #[cfg(test)]
     test_main();
 
     println!("It didn't crash!");
-    loop {}
+    blog_os::hlt_loop();
 }
